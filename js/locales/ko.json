@@ -74,7 +74,9 @@
     "retry": "↩ 다시 테스트하기",
     "back": "DopaBrain 홈",
     "moreTests": "더 많은 테스트 탐색",
-    "percentileStat": "참가자의 <strong>{percent}%</strong>만이 당신과 같은 스트레스 유형입니다"
+    "percentileStat": "참가자의 <strong>{percent}%</strong>만이 당신과 같은 스트레스 유형입니다",
+    "storyCard": "✨ 1080×1920 스토리 카드 저장",
+    "storySaved": "스토리 카드 PNG를 저장했습니다!"
   },
   "share": {
     "text": "나의 스트레스 유형은 {type}! 당신은 어떤 유형인지 테스트해보세요 👇"

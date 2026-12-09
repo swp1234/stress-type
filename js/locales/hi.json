@@ -74,7 +74,9 @@
     "retry": "↩ फिर से परीक्षण लें",
     "back": "DopaBrain होम",
     "moreTests": "और टेस्ट देखें",
-    "percentileStat": "केवल <strong>{percent}%</strong> प्रतिभागियों का आपके जैसा स्ट्रेस टाइप है"
+    "percentileStat": "केवल <strong>{percent}%</strong> प्रतिभागियों का आपके जैसा स्ट्रेस टाइप है",
+    "storyCard": "✨ 1080×1920 स्टोरी कार्ड सेव करें",
+    "storySaved": "स्टोरी कार्ड PNG सेव हो गया!"
   },
   "share": {
     "text": "मेरा तनाव प्रकार {type} है! अपना पता करें 👇"

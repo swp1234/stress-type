@@ -74,7 +74,9 @@
     "retry": "↩ Пройти тест заново",
     "back": "DopaBrain Главная",
     "moreTests": "Другие тесты",
-    "percentileStat": "Только <strong>{percent}%</strong> участников имеют такой же тип стресса"
+    "percentileStat": "Только <strong>{percent}%</strong> участников имеют такой же тип стресса",
+    "storyCard": "✨ Сохранить Story-карточку 1080×1920",
+    "storySaved": "Story-карточка PNG сохранена!"
   },
   "share": {
     "text": "Мой тип стресса — {type}! Узнай свой 👇"

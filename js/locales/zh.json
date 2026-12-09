@@ -74,7 +74,9 @@
     "retry": "↩ 重新测试",
     "back": "DopaBrain 首页",
     "moreTests": "探索更多测试",
-    "percentileStat": "仅有<strong>{percent}%</strong>的参与者与你属于同一压力类型"
+    "percentileStat": "仅有<strong>{percent}%</strong>的参与者与你属于同一压力类型",
+    "storyCard": "✨ 保存 1080×1920 故事卡片",
+    "storySaved": "已保存故事卡片 PNG！"
   },
   "share": {
     "text": "我的压力类型是{type}！快来测测你的 👇"

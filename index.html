@@ -7,7 +7,7 @@
   <title>Stress Type Test - Free Burnout Quiz | DopaBrain</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3600813755953882" crossorigin="anonymous"></script>
   <meta name="description" content="Discover your stress type with an interactive body heatmap and 8 real-life scenarios. Are you an Overthinker, Volcano, or People-Pleaser? Try free!">
-    <meta name="dateModified" content="2026-11-14">
+    <meta name="dateModified" content="2026-12-09">
   <meta name="keywords" content="stress type test, burnout quiz, stress response test, body heatmap stress, fight flight freeze test, dopabrain">
   <meta name="theme-color" content="#ff6b35">
   <link rel="canonical" href="https://dopabrain.com/stress-type/">
@@ -50,10 +50,6 @@
     if (!lang) return;
     var target = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
     if (!target) return;
-    var canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = target.href;
-    var ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.content = target.href;
     document.documentElement.lang = lang;
   })();
   </script>
@@ -731,7 +727,7 @@
     .action-btns {
       display: flex; flex-direction: column; gap: 10px;
     }
-    .btn-share-link, .btn-tweet, .btn-retry {
+    .btn-share-link, .btn-story-card, .btn-tweet, .btn-retry {
       padding: 14px 24px;
       border-radius: 12px;
       font-size: 15px;
@@ -740,7 +736,14 @@
       border: none;
       transition: all 0.2s;
       min-height: 50px;
+      touch-action: manipulation;
     }
+    .btn-story-card {
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.35);
+    }
+    .btn-story-card:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(99,102,241,0.5); }
     .btn-share-link {
       background: var(--primary);
       color: #fff;
@@ -1346,6 +1349,7 @@
       </div>
 
       <div class="action-btns">
+        <button class="btn-story-card" id="btn-story-card" data-i18n="result.storyCard">✨ Save 1080×1920 Story Card</button>
         <button class="btn-share-link" id="btn-copy" data-i18n="result.copyLink">🔗 Copy Link</button>
         <p class="copy-toast" id="copy-toast" data-i18n="result.copied">Link copied!</p>
         <button class="btn-tweet" id="btn-tweet" data-i18n="result.tweet">🐦 Share on Twitter</button>
@@ -1362,7 +1366,7 @@
   </div>
 
   </main>
-  <div style="max-width:760px;margin:20px auto;padding:0 16px;box-sizing:border-box;position:relative;z-index:2;"><section class="bm-tool-bridge" data-bm-tool-bridge="1" data-bm-bridge-kind="wellness" data-tool-slug="wellness-lab" aria-label="Nervous System State Mapper & 60 Free Wellness Labs"><div class="bm-tool-bridge-copy"><span class="bm-tool-bridge-badge">60 FREE WELLNESS LABS</span><h3>Nervous System State Mapper & 60 Free Wellness Labs</h3><p>Turn your stress profile into a 60-second somatic reset and personalized recovery routine.</p></div><a class="bm-tool-bridge-cta" href="/portal/tools/nervous-system-state-mapper.html?source=app_stress_type_bridge">Open Free Lab →</a></section></div>
+  <div style="max-width:760px;margin:20px auto;padding:0 16px;box-sizing:border-box;position:relative;z-index:2;"><section class="bm-tool-bridge" data-bm-tool-bridge="1" data-bm-bridge-kind="wellness" data-tool-slug="wellness-lab" aria-label="Nervous System State Mapper & 220 Free Wellness Labs"><div class="bm-tool-bridge-copy"><span class="bm-tool-bridge-badge">220 FREE WELLNESS LABS</span><h3>Nervous System State Mapper & 220 Free Wellness Labs</h3><p>Turn your stress profile into a 60-second somatic reset and personalized recovery routine.</p></div><a class="bm-tool-bridge-cta" href="/portal/tools/nervous-system-state-mapper.html?source=app_stress_type_bridge">Open Free Lab →</a></section></div>
 
   <script src="js/i18n.js"></script>
   <script>
@@ -1948,7 +1952,7 @@
         if (selectedZones.size < 2) return;
         show('screen-scenario');
         buildScenario(0);
-        if (window.gtag) gtag('event', 'stress_body_complete', { zones: [...selectedZones].join(',') });
+        if (window.gtag) gtag('event', 'stress_body_complete', { zone_count: selectedZones.size });
       });
 
       // Scenario reaction buttons
@@ -1966,14 +1970,143 @@
         show('screen-intro');
       });
 
+      function showActionToast(msg) {
+        const toast = $('copy-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      function wrapStoryLines(ctx, text, maxW) {
+        const words = String(text || '').split(/\s+/);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        if (lines.length === 1 && ctx.measureText(lines[0]).width > maxW) {
+          const chars = [...lines[0]];
+          const out = [];
+          let c = '';
+          for (const ch of chars) {
+            if (ctx.measureText(c + ch).width > maxW && c) { out.push(c); c = ch; }
+            else c += ch;
+          }
+          if (c) out.push(c);
+          return out;
+        }
+        return lines;
+      }
+
+      function generateStressStoryCard() {
+        const typeKey = primaryType || 'overthinker';
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const accent = TYPE_COLORS[typeKey] || '#ff6b35';
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+        grad.addColorStop(0, '#090d16');
+        grad.addColorStop(0.55, '#111827');
+        grad.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(48, 48, 984, 1824);
+
+        ctx.fillStyle = accent;
+        ctx.font = '700 28px system-ui, -apple-system, sans-serif';
+        ctx.fillText('DOPABRAIN · STRESS TYPE', 96, 136);
+
+        ctx.font = '96px system-ui, -apple-system, sans-serif';
+        ctx.fillText(String(t(`types.${typeKey}.emoji`) || '🔥'), 96, 280);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 58px system-ui, -apple-system, sans-serif';
+        let y = 380;
+        for (const l of wrapStoryLines(ctx, t(`types.${typeKey}.name`), 888).slice(0, 2)) {
+          ctx.fillText(l, 96, y);
+          y += 72;
+        }
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 32px system-ui, -apple-system, sans-serif';
+        y += 14;
+        for (const l of wrapStoryLines(ctx, t(`types.${typeKey}.subtitle`), 888).slice(0, 2)) {
+          ctx.fillText(l, 96, y);
+          y += 44;
+        }
+
+        const tips = t(`types.${typeKey}.tips`);
+        const safeTips = Array.isArray(tips) ? tips.slice(0, 3) : [];
+        y += 50;
+        safeTips.forEach((tip, i) => {
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillRect(88, y, 904, 210);
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(88, y, 904, 210);
+          ctx.fillStyle = accent;
+          ctx.font = '800 26px system-ui, -apple-system, sans-serif';
+          ctx.fillText(`0${i + 1}`, 122, y + 52);
+          ctx.fillStyle = '#f1f5f9';
+          ctx.font = '500 28px system-ui, -apple-system, sans-serif';
+          let ty = y + 102;
+          for (const l of wrapStoryLines(ctx, tip, 836).slice(0, 2)) {
+            ctx.fillText(l, 122, ty);
+            ty += 40;
+          }
+          y += 236;
+        });
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 26px system-ui, -apple-system, sans-serif';
+        ctx.fillText('dopabrain.com/stress-type/', 96, 1820);
+
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `stress-type-${typeKey}.png`;
+        a.click();
+        showActionToast(t('result.storySaved') || 'Story Card PNG saved!');
+        if (window.gtag) gtag('event', 'share', { method: 'story_card', app_name: 'stress-type' });
+      }
+
+      $('btn-story-card')?.addEventListener('click', generateStressStoryCard);
+
       // Copy link
       $('btn-copy').addEventListener('click', () => {
         const url = 'https://dopabrain.com/stress-type/';
-        navigator.clipboard.writeText(url).then(() => {
-          const toast = $('copy-toast');
-          toast.classList.add('show');
-          setTimeout(() => toast.classList.remove('show'), 2500);
-        });
+        const done = () => {
+          showActionToast(t('result.copied') || 'Link copied!');
+          if (window.gtag) gtag('event', 'share', { method: 'clipboard', app_name: 'stress-type' });
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(() => {
+            const area = document.createElement('textarea');
+            area.value = url;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            area.remove();
+            done();
+          });
+        } else {
+          done();
+        }
       });
 
       // Tweet
@@ -2010,7 +2143,8 @@
       <a href="/future-self/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;box-sizing:border-box;">⏳ Future Self</a>
       <a href="/hsp-test/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;box-sizing:border-box;">🌸 HSP Test</a>
       <a href="/attachment-style/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;box-sizing:border-box;">🔗 Attachment Style</a>
-      <a href="/burnout-test/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;box-sizing:border-box;">&#128293; Burnout Test</a>
+      <a href="/portal/tools/somatic-tension-body-map.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;box-sizing:border-box;">🫀 Somatic Tension Map</a>
+      <a href="/portal/tools/wellness-lab.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;box-sizing:border-box;">🧪 220 Wellness Labs</a>
     </div>
   </section>
 

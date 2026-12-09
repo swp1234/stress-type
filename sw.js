@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stress-type-v3';
+const CACHE_NAME = 'stress-type-v4-storycard';
 const ASSETS = [
   '/stress-type/',
   '/stress-type/index.html',

@@ -74,7 +74,9 @@
     "retry": "↩ Ulangi Tes",
     "back": "Beranda DopaBrain",
     "moreTests": "Jelajahi Tes Lainnya",
-    "percentileStat": "Hanya <strong>{percent}%</strong> peserta yang memiliki tipe stres yang sama denganmu"
+    "percentileStat": "Hanya <strong>{percent}%</strong> peserta yang memiliki tipe stres yang sama denganmu",
+    "storyCard": "✨ Simpan Kartu Story 1080×1920",
+    "storySaved": "Kartu Story PNG tersimpan!"
   },
   "share": {
     "text": "Tipe stres saya adalah {type}! Cari tahu tipe stresmu 👇"

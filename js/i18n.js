@@ -63,11 +63,6 @@ class I18n {
     syncSeoState(lang = this.currentLang) {
         const safeLang = this.supportedLanguages.includes(lang) ? lang : 'en';
         document.documentElement.lang = safeLang;
-        const seoHref = this.getSeoHref(safeLang);
-        const canonical = document.querySelector('link[rel="canonical"]');
-        if (canonical) canonical.href = seoHref;
-        const ogUrl = document.querySelector('meta[property="og:url"]');
-        if (ogUrl) ogUrl.content = seoHref;
         const ogLocaleMap = {
             ko: 'ko_KR', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN', es: 'es_ES', pt: 'pt_BR',
             hi: 'hi_IN', ru: 'ru_RU', id: 'id_ID', tr: 'tr_TR', de: 'de_DE', fr: 'fr_FR'

@@ -74,7 +74,9 @@
     "retry": "↩ Refazer o Teste",
     "back": "DopaBrain Início",
     "moreTests": "Explore mais testes",
-    "percentileStat": "Apenas <strong>{percent}%</strong> dos participantes compartilham seu tipo de estresse"
+    "percentileStat": "Apenas <strong>{percent}%</strong> dos participantes compartilham seu tipo de estresse",
+    "storyCard": "✨ Salvar Cartão 1080×1920",
+    "storySaved": "Cartão PNG salvo!"
   },
   "share": {
     "text": "Meu tipo de estresse é {type}! Descubra o seu 👇"

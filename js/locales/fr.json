@@ -74,7 +74,9 @@
     "retry": "↩ Refaire le Test",
     "back": "Accueil DopaBrain",
     "moreTests": "Découvrir plus de tests",
-    "percentileStat": "Seulement <strong>{percent}%</strong> des participants partagent votre type de stress"
+    "percentileStat": "Seulement <strong>{percent}%</strong> des participants partagent votre type de stress",
+    "storyCard": "✨ Enregistrer Carte 1080×1920",
+    "storySaved": "Carte PNG enregistrée !"
   },
   "share": {
     "text": "Mon type de stress est {type} ! Découvre le tien 👇"

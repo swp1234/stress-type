@@ -74,7 +74,9 @@
     "retry": "↩ もう一度テスト",
     "back": "DopaBrain ホーム",
     "moreTests": "もっとテストを探す",
-    "percentileStat": "参加者の<strong>{percent}%</strong>だけがあなたと同じストレスタイプです"
+    "percentileStat": "参加者の<strong>{percent}%</strong>だけがあなたと同じストレスタイプです",
+    "storyCard": "✨ 1080×1920 ストーリーカード保存",
+    "storySaved": "ストーリーカードを保存しました！"
   },
   "share": {
     "text": "私のストレスタイプは{type}！あなたもチェックしてみて 👇"

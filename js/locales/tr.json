@@ -74,7 +74,9 @@
     "retry": "↩ Testi Tekrarla",
     "back": "DopaBrain Ana Sayfa",
     "moreTests": "Daha Fazla Test Keşfet",
-    "percentileStat": "Katılımcıların yalnızca <strong>{percent}%</strong>i sizinle aynı stres tipine sahip"
+    "percentileStat": "Katılımcıların yalnızca <strong>{percent}%</strong>i sizinle aynı stres tipine sahip",
+    "storyCard": "✨ 1080×1920 Hikaye Kartını Kaydet",
+    "storySaved": "Hikaye Kartı PNG kaydedildi!"
   },
   "share": {
     "text": "Stres tipim {type}! Seninkini de öğren 👇"
